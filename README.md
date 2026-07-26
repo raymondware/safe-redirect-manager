@@ -1,4 +1,4 @@
-Safe Redirect Manager [![Build Status](https://travis-ci.org/10up/safe-redirect-manager.svg?branch=master)](https://travis-ci.org/10up/safe-redirect-manager)
+Safe Redirect Manager [![Launch evidence](https://github.com/raymondware/safe-redirect-manager/actions/workflows/launch-evidence.yml/badge.svg)](https://github.com/raymondware/safe-redirect-manager/actions/workflows/launch-evidence.yml)
 ==============
 
 A WordPress plugin to safely and easily manage your website's HTTP redirects.
@@ -70,6 +70,10 @@ By default redirect loop detection is disabled. To prevent redirect loops you ca
 ```php
 add_filter( 'my_srm_redirect_loop_filter', '__return_true' );
 ```
+
+## Launch evidence
+
+The active fork uses GitHub Actions for lightweight package sanity checks: static metadata validation plus PHP syntax linting. See [docs/launch-evidence.md](docs/launch-evidence.md) for what that evidence proves and what remains release-gated.
 
 ## Development
 

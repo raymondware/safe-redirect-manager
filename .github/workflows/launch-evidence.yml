@@ -1,0 +1,29 @@
+name: Launch evidence
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  static-launch-evidence:
+    name: Static launch evidence and PHP syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Run static launch-evidence verifier
+        run: python3 tools/validate-launch-evidence.py
+
+      - name: Lint PHP syntax
+        run: |
+          while IFS= read -r -d '' file; do
+            php -l "$file"
+          done < <(find . -path './vendor' -prune -o -name '*.php' -print0)
